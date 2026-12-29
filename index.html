@@ -6,27 +6,55 @@
 <meta name="robots" content="noindex">
 <title>커피바리스타 2급 문제 풀이</title>
 <style>
-:root{color-scheme:light dark;--bg:#f6f7f5;--card:#fff;--fg:#1d2420;--sub:#5c6961;--line:#cfd6d1;--main:#1f6b4a;--on:#fff;--ok:#0b57d0;--no:#c25400;--nobg:#ffe3c7}
-@media(prefers-color-scheme:dark){:root{--bg:#141816;--card:#1e2421;--fg:#e8ece9;--sub:#a3afa8;--line:#3b4540;--main:#6cc79b;--on:#10251a;--ok:#1f66dc;--no:#ff9a3d;--nobg:#4d2a08}}
+/* 색 = 생두(초록) → 강배전(갈색). 크림색 머리는 밝은 · 어두운 화면 공통, 정답 = 파랑 · 내 오답 = 주황 */
+:root{color-scheme:light dark;--bg:#f5f6f0;--card:#fff;--fg:#2b1a12;--sub:#6b5a4f;--line:#d9d5c7;--main:#4a2a19;--on:#fff;--note:#f3ead9;--ok:#0b57d0;--no:#c25400;--nobg:#ffe3c7;--crema:#ecd3a4;--roast:#2b1a12}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1310;--card:#261d18;--fg:#f3eae0;--sub:#c0afa2;--line:#4a3b32;--main:#ecd3a4;--on:#2b1a12;--note:#33271f;--ok:#1f66dc;--no:#ff9a3d;--nobg:#4d2a08}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;margin:.5rem 0}
-h2{font-size:1.15rem;line-height:1.55;margin:16px 0}
-.sub{color:var(--sub)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-progress{width:100%;height:6px;accent-color:var(--main)}
-.passage{white-space:pre-line;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px 14px;margin:0 0 16px}
-button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 14px}
-button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+p{margin:0}
+.hero{background:var(--crema);color:var(--roast);padding:44px 0 36px}
+.hero .beans{width:min(100%,400px);margin-bottom:28px}
+h1{font-size:clamp(2.1rem,9vw,3.2rem);line-height:1.15;letter-spacing:-.045em;font-weight:800;margin:0 0 12px}
+h2{font-size:1.3rem;line-height:1.5;letter-spacing:-.02em;margin:26px 0 18px}
+h2 .n{color:var(--sub);margin-right:.35em}
+.body{padding-top:24px;padding-bottom:32px}
+.sub{color:var(--sub);font-size:.94rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px}
+.bar button{min-height:44px;padding:6px 14px;font-size:.94rem}
+.bar b{font-size:1.15rem}
+.beans{position:relative;color:var(--fg)}
+.hero .beans{color:var(--roast)}
+.beans svg{display:block;width:100%;height:auto}
+.beans svg+svg{position:absolute;inset:0;transition:clip-path .3s}
+.track{width:200px;margin-top:10px}
+.passage{white-space:pre-line;border-left:4px solid var(--main);background:var(--note);border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px}
+button:hover:enabled{border-color:var(--main)}
+button:active:enabled{transform:translateY(1px)}
+button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 button:disabled{cursor:default;color:inherit}
-.list button{display:block;width:100%;text-align:left;margin:0 0 10px}
-.primary{background:var(--main);color:var(--on);border-color:var(--main)}
+.list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px}
+.list .txt{flex:1}
+.menu .txt{font-weight:700;font-size:1.08rem}
+.menu small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.menu button{padding:16px 18px}
+.num{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;font-size:.95rem;font-weight:700;line-height:1}
+.tag{flex:none;font-size:.86rem;font-weight:700}
+button.primary{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700}
 button.ok:disabled{background:var(--ok);border:2px solid var(--ok);color:#fff;font-weight:700}
 button.no:disabled{background:var(--nobg);border:2px dashed var(--no)}
-.nav{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
-#why:empty{display:none}
-#msg{min-height:1.6em;font-weight:700;margin:12px 0 0}
+.rest:disabled{color:var(--sub)}
+#msg{font-size:1.15rem;font-weight:800;margin:20px 0 10px}
+#msg:empty,#why:empty{display:none}
+#why{background:var(--note);border-radius:12px;padding:16px 18px}
+#why .warn{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.94rem}
+.nav{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:12px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg)}
+.score{font-size:clamp(4.5rem,24vw,8rem);line-height:1;letter-spacing:-.06em;font-weight:800}
+.score small{font-size:.35em;letter-spacing:0}
+.lead{font-size:1.15rem;font-weight:700;margin-top:8px}
+.fine{margin-top:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -43,18 +71,25 @@ const all=Q.map(q=>q.n);
 const right=n=>Q[n-1].a.includes(S.picks[n]);
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const btn=(text,onclick,className='')=>el('button',{textContent:text,onclick,className});
+const item=(title,desc,onclick,className='')=>el('button',{onclick,className},el('span',{className:'txt'},title,el('small',{textContent:desc})));
+const wrap=(className,...kids)=>el('div',{className},el('div',{className:'wrap'},...kids));
 const show=(...kids)=>{app.replaceChildren(...kids);scrollTo(0,0)};
+// 원두 8알 = 진행률. 볶은 색을 진행한 만큼만 드러냄
+const ROAST=['#93a878','#bda56a','#bb8a48','#a26b35','#845029','#663a20','#4a2a19','#2f1b12'];
+const row=fill=>`<svg viewBox="0 0 400 60" aria-hidden="true">${ROAST.map((c,i)=>`<g transform="translate(${25+i*50} 30) rotate(24)" stroke="currentColor" stroke-width="2"><ellipse rx="16" ry="23" fill="${fill?c:'none'}"/><path d="M0-22C-9-8 9 8 0 22" fill="none"${fill?' stroke="#f7e8cb"':''}/></g>`).join('')}</svg>`;
+const beans=(rate,className='')=>{const e=el('div',{className:'beans '+className,innerHTML:row(false)+row(true)});e.lastChild.style.clipPath=`inset(0 ${100-rate*100}% 0 0)`;return e};
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(order){S.order=order;S.pos=0;S.picks={};save();quiz()}
 
 function home(){
-  const list=el('div',{className:'list'}), n=S.order.length, solved=Object.keys(S.picks).length;
-  if(n&&solved<n)list.append(btn(`이어서 풀기 (${solved} / ${n})`,quiz,'primary'));
-  list.append(btn('1번부터 200문제 풀기',()=>start(all)),
-    btn('무작위 50문제 풀기',()=>start(shuffle(all).slice(0,50))));
-  if(S.wrong.length)list.append(btn(`틀린 문제만 풀기 (${S.wrong.length}문제)`,()=>start(shuffle(S.wrong))));
-  show(el('h1',{textContent:'커피바리스타 2급 문제 풀이'}),
-    el('p',{className:'sub',textContent:'답을 누르면 바로 채점하고 해설을 보여 줍니다. 해설은 원본에 없어 AI가 썼으니 틀릴 수 있습니다. 진행 상황과 틀린 문제는 이 브라우저에 저장됩니다. 새로 시작하면 풀던 문제는 지워집니다.'}),list);
+  const list=el('div',{className:'list menu'}), n=S.order.length, solved=Object.keys(S.picks).length;
+  if(n&&solved<n)list.append(item(`이어서 풀기 (${solved} / ${n})`,'멈춘 곳부터 계속합니다',quiz,'primary'));
+  list.append(item('1번부터 200문제 풀기','원본 순서대로 끝까지 봅니다',()=>start(all)),
+    item('무작위 50문제 풀기','짧게 실력을 확인합니다',()=>start(shuffle(all).slice(0,50))));
+  if(S.wrong.length)list.append(item(`틀린 문제만 풀기 (${S.wrong.length}문제)`,'맞히면 목록에서 빠집니다',()=>start(shuffle(S.wrong))));
+  show(wrap('hero',beans(1),el('h1',{innerHTML:'커피바리스타 2급<br>문제 풀이'}),
+      el('p',{textContent:'답을 누르면 바로 채점하고 해설을 보여 줍니다.'})),
+    wrap('body',list,el('p',{className:'sub fine',textContent:'새로 시작하면 풀던 문제는 지워집니다. 기록은 이 브라우저에만 저장됩니다. 해설은 원본에 없어 AI가 썼으니 틀릴 수 있습니다.'})));
 }
 
 function quiz(){
@@ -63,20 +98,25 @@ function quiz(){
   msg.setAttribute('role','status');
   const list=el('div',{className:'list'});
   q.c.forEach((c,i)=>{
-    const b=btn(`${NUM[i]} ${c}`,()=>pick(n,i));
-    b.disabled=done;
-    if(done&&q.a.includes(i)){b.className='ok';b.prepend('✔ ');b.append(S.picks[n]===i?' (정답, 내 답)':' (정답)')}
-    else if(done&&S.picks[n]===i){b.className='no';b.prepend('✘ ');b.append(' (내 답)')}
+    const b=el('button',{onclick:()=>pick(n,i),disabled:done},el('span',{className:'num',textContent:i+1}),el('span',{className:'txt',textContent:c}));
+    const mine=S.picks[n]===i, mark=(cls,text)=>{b.className=cls;b.append(el('span',{className:'tag',textContent:text}))};
+    if(done){
+      if(q.a.includes(i))mark('ok',mine?'✔ 정답, 내 답':'✔ 정답');
+      else if(mine)mark('no','✘ 내 답');
+      else b.className='rest';
+    }
     list.append(b);
   });
   if(done)msg.textContent=right(n)?'맞았습니다.':`틀렸습니다. 정답은 ${q.a.map(i=>NUM[i]).join(', ')}입니다.`;
-  const why=el('p',{id:'why',className:'passage',textContent:done?`해설: ${E[n]}`:''});
+  const why=el('div',{id:'why'});
+  if(done){const [text,warn]=E[n].split('\n※ ');why.append(el('p',{textContent:text}));if(warn)why.append(el('p',{className:'warn',textContent:'※ '+warn}))}
   const prev=btn('이전',()=>{S.pos--;save();quiz()}); prev.disabled=S.pos===0;
   const next=btn(last?'결과 보기':done?'다음':'건너뛰기',()=>{if(last)return result();S.pos++;save();quiz()},done?'primary':'');
-  show(el('div',{className:'bar'},el('span',{className:'sub',textContent:`${S.pos+1} / ${S.order.length} · 맞은 문제 ${solved.filter(right).length} / ${solved.length}`}),btn('처음으로',home)),
-    el('progress',{max:S.order.length,value:solved.length,ariaLabel:'푼 문제'}),
-    el('h2',{innerHTML:`${n}. ${q.q}`}),
-    ...(q.p?[el('p',{className:'passage',textContent:q.p})]:[]),list,msg,why,el('div',{className:'nav'},prev,next));
+  show(el('div',{className:'wrap'},
+    el('div',{className:'bar'},el('span',{},el('b',{textContent:`${S.pos+1} / ${S.order.length}`}),el('span',{className:'sub',textContent:`  맞은 문제 ${solved.filter(right).length} / ${solved.length}`})),btn('처음으로',home)),
+    beans(solved.length/S.order.length,'track'),
+    el('h2',{innerHTML:`<span class="n">${n}.</span>${q.q}`}),
+    ...(q.p?[el('p',{className:'passage',textContent:q.p})]:[]),list,msg,why,el('div',{className:'nav'},prev,next)));
   if(done)next.focus({preventScroll:true});
 }
 
@@ -91,11 +131,13 @@ function pick(n,i){
 function result(){
   const solved=S.order.filter(n=>n in S.picks), ok=solved.filter(right).length, bad=solved.filter(n=>!right(n));
   const skipped=S.order.filter(n=>!(n in S.picks)), list=el('div',{className:'list'});
-  if(skipped.length)list.append(btn(`건너뛴 문제로 가기 (${skipped.length}문제)`,()=>{S.pos=S.order.indexOf(skipped[0]);save();quiz()},'primary'));
-  if(bad.length)list.append(btn(`이번에 틀린 문제 다시 풀기 (${bad.length}문제)`,()=>start(bad)));
-  list.append(btn('처음으로',home));
-  show(el('h1',{textContent:`${S.order.length}문제 중 ${ok}문제 맞음 (${Math.round(ok/S.order.length*100)}점)`}),
-    el('p',{className:'sub',textContent:bad.length?`틀린 문제: ${bad.join(', ')}번`:'틀린 문제가 없습니다.'}),list);
+  list.className='list menu';
+  if(skipped.length)list.append(item(`건너뛴 문제로 가기 (${skipped.length}문제)`,'남은 문제를 마저 풉니다',()=>{S.pos=S.order.indexOf(skipped[0]);save();quiz()},'primary'));
+  if(bad.length)list.append(item(`이번에 틀린 문제 다시 풀기 (${bad.length}문제)`,'틀린 문제만 모아 다시 봅니다',()=>start(bad)));
+  list.append(item('처음으로','다른 방법으로 풉니다',home));
+  show(wrap('hero',beans(ok/S.order.length),el('p',{className:'score'},String(Math.round(ok/S.order.length*100)),el('small',{textContent:'점'})),
+      el('p',{className:'lead',textContent:`${S.order.length}문제 중 ${ok}문제 맞음`})),
+    wrap('body',list,el('p',{className:'sub fine',textContent:bad.length?`틀린 문제: ${bad.join(', ')}번`:'틀린 문제가 없습니다.'})));
 }
 
 addEventListener('keydown',e=>{
