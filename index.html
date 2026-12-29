@@ -87,14 +87,15 @@ function home(){
   if(n&&solved<n)list.append(item(`이어서 풀기 (${solved} / ${n})`,'멈춘 곳부터 계속합니다',quiz,'primary'));
   list.append(item('1번부터 200문제 풀기','원본 순서대로 끝까지 봅니다',()=>start(all)),
     item('무작위 50문제 풀기','짧게 실력을 확인합니다',()=>start(shuffle(all).slice(0,50))));
-  if(S.wrong.length){
-    let sure=false;
-    const reset=btn('틀린 문제 초기화',()=>{
-      if(!sure){sure=true;reset.textContent=`한 번 더 누르면 ${S.wrong.length}문제 기록을 지웁니다`;return}
-      S.wrong=[];save();home();
-    },'reset');
-    list.append(item(`틀린 문제만 풀기 (${S.wrong.length}문제)`,'맞히면 목록에서 빠집니다',()=>start(shuffle(S.wrong))),reset);
-  }
+  let sure=false;
+  const none=!S.wrong.length;
+  const again=item(`틀린 문제만 풀기 (${S.wrong.length}문제)`,none?'틀린 문제가 생기면 여기에 모입니다':'맞히면 목록에서 빠집니다',()=>start(shuffle(S.wrong)),none?'rest':'');
+  const reset=btn('틀린 문제 초기화',()=>{
+    if(!sure){sure=true;reset.textContent=`한 번 더 누르면 ${S.wrong.length}문제 기록을 지웁니다`;return}
+    S.wrong=[];save();home();
+  },none?'reset rest':'reset');
+  again.disabled=reset.disabled=none;
+  list.append(again,reset);
   show(wrap('hero',beans(1),el('h1',{innerHTML:'커피바리스타 2급<br>문제 풀이'}),
       el('p',{textContent:'답을 누르면 바로 채점하고 해설을 보여 줍니다.'})),
     wrap('body',list,el('p',{className:'sub fine',textContent:'새로 시작하면 풀던 문제는 지워집니다. 기록은 이 브라우저에만 저장됩니다. 해설은 원본에 없어 AI가 썼으니 틀릴 수 있습니다.'})));
